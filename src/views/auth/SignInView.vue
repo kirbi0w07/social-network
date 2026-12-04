@@ -57,7 +57,9 @@ const signIn = async () => {
     loadingStore.show('Loading...')
     if (!validateErrors()) return;
     await authStore.loginUser(signInData.value)
-    router.push({ name: 'Home' })
+    if (authStore.isAuthenticated) {
+      router.push({ name: 'Home' })
+    }
   } catch (error: unknown) {
     if (isAxiosError(error) && error.response) {
       errorsSignInData.value.email = error.message

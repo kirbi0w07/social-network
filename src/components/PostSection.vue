@@ -1,5 +1,5 @@
 <template lang="">
-  <section class="bg-white mb-1">
+  <section class="bg-white mb-1 flex flex-col items-center max-w-7xl">
 
     <div
       v-if="showCreating && postStore.isCreatingPost"
@@ -15,6 +15,8 @@
         Posting...
       </p>
     </div>
+<!-- TODO: Add loading state for posts -->
+    <p v-if="postStore.isLoading">LOADING...</p>
 
     <PostCard
       v-for="post in posts"

@@ -116,7 +116,6 @@ const togglePostMedia = (index: number = 0) => {
       </section>
     </div>
     <!-- modal ver fotos -->
-    <!-- modal ver fotos -->
     <section v-if="showPostMedia" class="fixed inset-0 z-[99] w-screen h-screen bg-slate-900/50">
       <!-- Fondo: al hacer clic aquí se cierra -->
       <div @click="showPostMedia = false" class="w-full h-full flex justify-center items-center">
