@@ -31,10 +31,11 @@ import BellNotification from '../BellNotification.vue'
 import { useWindowSize } from '../composables/useWindowSize'
 import { useAuthStore } from '@/stores/auth.ts';
 import { useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
 
 const router = useRouter()
 const { iconWidth, windowWidth } = useWindowSize()
-const { user } = useAuthStore()
+const { user } = storeToRefs(useAuthStore())
 
 const emit = defineEmits<{
   'toggle-sidebar': []

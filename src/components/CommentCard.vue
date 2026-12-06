@@ -17,10 +17,11 @@
     </article>
 </template>
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
 import UserAvatar from './ui/UserAvatar.vue';
 import { useAuthStore } from '@/stores/auth';
 
-const { user } = useAuthStore()
+const { user } = storeToRefs(useAuthStore())
 const props = defineProps(['comment'])
 
 

@@ -1,5 +1,5 @@
 <template>
-  <article v-if="user" class="flex gap-2 items-center bg-white w-full pl-2 pr-2 pt-3 pb-4">
+  <article v-if="isAuthenticated" class="flex gap-2 items-center bg-white w-full pl-2 pr-2 pt-3 pb-4">
     <UserAvatar :user="user"
       customClass="w-7 h-7 rounded-full object-cover bg-slate-300 border border-slate-50 md:w-12 md:h-12" goProfile />
 
@@ -124,9 +124,10 @@ import { usePostStore } from '@/stores/post'
 import { useWindowSize } from '../composables/useWindowSize.ts'
 import { useNotifyAlertStore } from '@/stores/notifyAlert.ts'
 import { useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
 
 const router = useRouter()
-const { user } = useAuthStore()
+const { isAuthenticated, user } = storeToRefs(useAuthStore())
 const postStore = usePostStore()
 const postContent = ref('')
 

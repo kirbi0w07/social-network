@@ -109,6 +109,7 @@ export const useAuthStore = defineStore('auth', () => {
     isLoading.value = true;
 
     try {
+      axios.defaults.headers.common['Authorization'] = `Bearer ${token.value}`;
       const { data } = await axios.get('/api/me');
 
       user.value = data;

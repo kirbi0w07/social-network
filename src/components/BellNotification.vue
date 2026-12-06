@@ -50,10 +50,11 @@ import { useRouter } from 'vue-router';
 import { useWindowSize } from '@/components/composables/useWindowSize';
 import type { Notification } from '@/types/notification.ts';
 import { useAuthStore } from '@/stores/auth.ts';
+import { storeToRefs } from 'pinia';
 
 const { iconWidth } = useWindowSize()
 const notificationStore = useNotificationStore()
-const { user } = useAuthStore()
+const { user } = storeToRefs(useAuthStore())
 const router = useRouter()
 const notificationClick = (notification: Notification) => {
   //if is type App\Notifications\FriendRequestNotification, redirect to profile of user

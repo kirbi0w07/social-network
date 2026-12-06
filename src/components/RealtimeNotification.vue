@@ -2,10 +2,11 @@
 import { useRealtimeNotificationStore } from '@/stores/realtimeNotification'
 import UserAvatar from './ui/UserAvatar.vue';
 import { useAuthStore } from '@/stores/auth';
+import { storeToRefs } from 'pinia';
 
 const notificationStore = useRealtimeNotificationStore()
 
-const { user } = useAuthStore()
+const { user } = storeToRefs(useAuthStore())
 
 const close = () => {
   notificationStore.clearRealtimeNotification()
@@ -25,7 +26,7 @@ const close = () => {
             :alt="notificationStore.realtimeNotification.data.user"
             :title="notificationStore.realtimeNotification.data.user" />
           <p>{{ notificationStore.realtimeNotification.data.user.name }} {{
-            notificationStore.realtimeNotification.data.user.last_name}}</p>
+            notificationStore.realtimeNotification.data.user.last_name }}</p>
         </div>
 
         <div class="flex-1">
