@@ -9,6 +9,7 @@ import type { Post, TempPost } from "@/types/post"
 export const usePostStore = defineStore('post', () => {
   const authStore = useAuthStore()
   const isCreatingPost = ref(false)
+  const isLoading = ref(false)
   const recentPosts = ref<Post[]>([])
   const profilePosts = ref<Post[]>([])
 
@@ -20,7 +21,12 @@ export const usePostStore = defineStore('post', () => {
     tempPost.value = null
   }
   const getRecentPosts = async () => {
-    return await getRecentPostsService()
+    try {
+      isLoading.value = true
+      return await getRecentPostsService()
+    } finally {
+      isLoading.value = false
+    }
   }
 
   const getPostsByUserId = async (id: number) => {
@@ -123,7 +129,7 @@ export const usePostStore = defineStore('post', () => {
     return await commentAPostService(postId, comment)
   }
 
-  return { recentPosts, isCreatingPost, tempPost, profilePosts, getRecentPosts, addPost, startCreatingTempPost, rectToPost, updatePostReaction, commentAPost, rectToComment, getPostsByUserId }
+  return { recentPosts, isCreatingPost, tempPost, profilePosts, isLoading, getRecentPosts, addPost, startCreatingTempPost, rectToPost, updatePostReaction, commentAPost, rectToComment, getPostsByUserId }
 })
 
 
