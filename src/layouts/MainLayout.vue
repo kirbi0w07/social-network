@@ -18,7 +18,7 @@
     <main class="flex flex-1 min-h-0">
 
       <!-- SIDEBAR -->
-      <SidebarHome v-if="windowWidth >= 768 && user || showSidebar" @close="showSidebar = false" && user />
+      <SidebarHome v-if="shouldShowSidebar" @close="showSidebar = false" />
 
       <!-- CONTENIDO DE LAS RUTAS -->
       <section class="flex-1 min-w-0 overflow-y-auto">
@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import NavbarHome from '@/components/layout/NavbarHome.vue'
 import NavbarMain from '@/components/layout/NavbarMain.vue'
@@ -51,8 +51,9 @@ import { listenForNotifications } from '@/services/Realtime'
 
 import { useWindowSize } from '@/components/composables/useWindowSize'
 import { useAuthStore } from '@/stores/auth'
+import { storeToRefs } from 'pinia'
 
-const { user } = useAuthStore()
+const { user } = storeToRefs(useAuthStore())
 
 const { windowWidth } = useWindowSize()
 
@@ -63,6 +64,12 @@ const notificationStore = useNotificationStore()
 onMounted(() => {
   notificationStore.getNotifications()
   listenForNotifications()
+})
+
+const isTabletOrDesktop = computed(() => windowWidth.value >= 768)
+
+const shouldShowSidebar = computed(() => {
+  return !!user.value && (isTabletOrDesktop.value || showSidebar.value)
 })
 </script>
 
