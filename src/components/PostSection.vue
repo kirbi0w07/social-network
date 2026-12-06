@@ -16,7 +16,7 @@
       </p>
     </div>
 <!-- TODO: Add loading state for posts -->
-    <p v-if="postStore.isLoading">LOADING...</p>
+    <p v-if="postStore.isLoading">LOADING POSTS...</p>
 
     <PostCard
       v-for="post in posts"
