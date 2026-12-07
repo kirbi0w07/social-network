@@ -24,15 +24,14 @@ const emit = defineEmits<{
     left-0
     w-full
     h-screen
+    md:h-full
     flex
     flex-col
     bg-white
     z-[99]
-
     md:static
     md:w-[220px]
     xl:w-[280px]
-    md:shrink-0
     md:border-r
     md:border-slate-300
     md:shadow-none
@@ -83,7 +82,7 @@ const emit = defineEmits<{
     </div>
 
     <!-- LOGOUT -->
-    <section class="mt-auto p-2">
+    <section class="p-2">
       <div class="
           flex
           items-center

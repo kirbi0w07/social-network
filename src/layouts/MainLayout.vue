@@ -4,6 +4,7 @@
       flex
       flex-col
       h-screen
+      min-h-0
       w-full
       xl:w-[90%]
       lg:w-3/4
